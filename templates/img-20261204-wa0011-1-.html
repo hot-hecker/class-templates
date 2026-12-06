@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Engineering Workshop Lab Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif, Arial, sans-serif;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .page {
+    width: 190mm;
+    min-height: 277mm;
+    margin: 0 auto;
+    border: 2px solid #1a365d;
+    padding: 10px 15px;
+    background: #ffffff;
+  }
+  
+  /* Header */
+  .header {
+    text-align: center;
+    border-bottom: 1.5px solid #1a365d;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .logo {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 4px auto;
+  }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .institute-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #6b2110;
+    margin-bottom: 2px;
+  }
+  .institute-sub {
+    font-size: 11px;
+    font-style: italic;
+    color: #1a365d;
+    margin-bottom: 2px;
+  }
+  .dept-info {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1a365d;
+    margin-bottom: 2px;
+  }
+  .lab-info {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1a365d;
+    margin-bottom: 2px;
+  }
+  .lab-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0d5c2e;
+    margin-top: 2px;
+  }
+  .batch-number {
+    font-size: 13px;
+    font-weight: bold;
+    color: #0d5c2e;
+    margin-top: 2px;
+  }
+
+  /* Section Titles */
+  .section-title {
+    text-align: center;
+    font-weight: bold;
+    color: #1a365d;
+    text-decoration: underline;
+    margin: 8px 0 4px 0;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Student Table */
+  .student-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+  }
+  .student-table th, .student-table td {
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  .student-table th {
+    color: #1a365d;
+    border-bottom: 1px solid #1a365d;
+    text-align: left;
+  }
+  .student-table td:nth-child(1), .student-table th:nth-child(1) {
+    width: 15%;
+    text-align: center;
+  }
+  .student-table td:nth-child(2), .student-table th:nth-child(2) {
+    width: 55%;
+  }
+  .student-table td:nth-child(3), .student-table th:nth-child(3) {
+    width: 30%;
+  }
+
+  /* Content Blocks */
+  .content-block {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .center-text {
+    text-align: center;
+  }
+
+  /* Tools Grid */
+  .tools-grid {
+    display: table;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .tools-col {
+    display: table-cell;
+    width: 33.33%;
+    vertical-align: top;
+    padding-right: 5px;
+    font-size: 11px;
+  }
+  .tools-col ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .tools-col li {
+    margin-bottom: 2px;
+  }
+
+  /* Procedure */
+  .procedure-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 11.5px;
+  }
+  .procedure-list li {
+    margin-bottom: 2px;
+  }
+
+  /* Images Section */
+  .image-section-title {
+    text-align: center;
+    font-weight: bold;
+    color: #1a365d;
+    text-decoration: underline;
+    margin: 6px 0 4px 0;
+    font-size: 12px;
+  }
+  .image-grid {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 4px;
+  }
+  .image-col {
+    display: table-cell;
+    width: 33.33%;
+    padding: 0 4px;
+    text-align: center;
+    vertical-align: top;
+  }
+  .image-col img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+  }
+  .image-caption {
+    font-size: 11px;
+    font-weight: bold;
+    color: #1a365d;
+    margin-top: 2px;
+  }
+
+  @media print {
+    body {
+      background: none;
+    }
+    .page {
+      border: 2px solid #1a365d;
+      box-shadow: none;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="{{logo_image}}" alt="Institution Logo" />
+    </div>
+    <div class="institute-name">{{institution_name}}</div>
+    <div class="institute-sub">{{institute_affiliation}}</div>
+    <div class="dept-info">{{department_name}}</div>
+    <div class="lab-info">{{academic_year}} | {{semester_info}}</div>
+    <div class="lab-title">{{lab_title}}</div>
+    <div class="batch-number">{{batch}}</div>
+  </div>
+
+  <!-- Topic Title -->
+  <div class="section-title">{{topic_title}}</div>
+
+  <!-- Student Details Table -->
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>S. No.</th>
+        <th>Name of the Student</th>
+        <th>Roll No.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{s_no_1}}</td>
+        <td>{{student_name_1}}</td>
+        <td>{{roll_no_1}}</td>
+      </tr>
+      <tr>
+        <td>{{s_no_2}}</td>
+        <td>{{student_name_2}}</td>
+        <td>{{roll_no_2}}</td>
+      </tr>
+      <tr>
+        <td>{{s_no_3}}</td>
+        <td>{{student_name_3}}</td>
+        <td>{{roll_no_3}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Aim -->
+  <div class="section-title">AIM</div>
+  <div class="content-block center-text">{{aim}}</div>
+
+  <!-- Materials Required -->
+  <div class="section-title">MATERIALS REQUIRED</div>
+  <div class="content-block">{{materials_required}}</div>
+
+  <!-- Tools Required -->
+  <div class="section-title">TOOLS REQUIRED</div>
+  <div class="tools-grid">
+    <div class="tools-col">
+      <ul>
+        <li>{{tool_1}}</li>
+        <li>{{tool_2}}</li>
+        <li>{{tool_3}}</li>
+        <li>{{tool_4}}</li>
+      </ul>
+    </div>
+    <div class="tools-col">
+      <ul>
+        <li>{{tool_5}}</li>
+        <li>{{tool_6}}</li>
+        <li>{{tool_7}}</li>
+        <li>{{tool_8}}</li>
+      </ul>
+    </div>
+    <div class="tools-col">
+      <ul>
+        <li>{{tool_9}}</li>
+        <li>{{tool_10}}</li>
+        <li>{{tool_11}}</li>
+        <li>{{tool_12}}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Procedure -->
+  <div class="section-title">PROCEDURE</div>
+  <ol class="procedure-list">
+    <li>{{step_1}}</li>
+    <li>{{step_2}}</li>
+    <li>{{step_3}}</li>
+    <li>{{step_4}}</li>
+    <li>{{step_5}}</li>
+    <li>{{step_6}}</li>
+    <li>{{step_7}}</li>
+    <li>{{step_8}}</li>
+    <li>{{step_9}}</li>
+  </ol>
+
+  <!-- Images / Photos Section -->
+  <div class="image-section-title">IMAGE OF PATTERN</div>
+  <div class="image-grid">
+    <div class="image-col">
+      <img src="{{photo_1}}" alt="Photo 1" />
+      <div class="image-caption">{{caption_1}}</div>
+    </div>
+    <div class="image-col">
+      <img src="{{photo_2}}" alt="Photo 2" />
+      <div class="image-caption">{{caption_2}}</div>
+    </div>
+    <div class="image-col">
+      <img src="{{photo_3}}" alt="Photo 3" />
+      <div class="image-caption">{{caption_3}}</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
