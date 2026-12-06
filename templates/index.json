@@ -1,20 +1,342 @@
 {
   "templates": [
     {
-      "id": "demo-lab-cover",
-      "title": "Project Cover Sheet (Demo PDF)",
-      "subtitle": "Includes text fields + Photo + Signature",
-      "kind": "pdf",
-      "builtInDemo": true,
+      "id": "img-20261204-wa0011-1-",
+      "title": "Engineering Workshop Lab Report - G-Lab on Board",
+      "subtitle": "47 fields",
+      "kind": "html",
+      "mime": "text/html",
+      "file": "img-20261204-wa0011-1-.html",
       "fields": [
-        { "id": "name", "label": "Student Name", "type": "text", "page": 1, "x": 0.32, "y": 0.245, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
-        { "id": "roll_no", "label": "Roll Number", "type": "text", "page": 1, "x": 0.32, "y": 0.305, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
-        { "id": "section", "label": "Section / Batch", "type": "text", "page": 1, "x": 0.32, "y": 0.364, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
-        { "id": "project_title", "label": "Project Title", "type": "text", "page": 1, "x": 0.32, "y": 0.435, "w": 0.55, "h": 0.03, "fontSize": 13, "remember": false },
-        { "id": "guide_name", "label": "Guide Name", "type": "text", "page": 1, "x": 0.32, "y": 0.518, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": false },
-        { "id": "date", "label": "Submission Date", "type": "date", "page": 1, "x": 0.32, "y": 0.578, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": false },
-        { "id": "photo", "label": "Passport Photo", "type": "image", "page": 1, "x": 0.742, "y": 0.215, "w": 0.155, "h": 0.132, "remember": true },
-        { "id": "signature", "label": "Signature (PNG/JPG)", "type": "image", "page": 1, "x": 0.12, "y": 0.79, "w": 0.24, "h": 0.055, "remember": true }
+        {
+          "id": "logo_image",
+          "label": "Logo Image",
+          "type": "image",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "institution_name",
+          "label": "Institution Name",
+          "type": "text",
+          "defaultValue": "Gokaraju Rangaraju Institute of Engineering and Technology",
+          "remember": true
+        },
+        {
+          "id": "institute_affiliation",
+          "label": "Institution Affiliation",
+          "type": "text",
+          "defaultValue": "(Autonomous Institution Affiliated to JNTUH)",
+          "remember": true
+        },
+        {
+          "id": "department_name",
+          "label": "Department Name",
+          "type": "text",
+          "defaultValue": "Department of Computer Science and Engineering - Section I",
+          "remember": true
+        },
+        {
+          "id": "academic_year",
+          "label": "Academic Year",
+          "type": "text",
+          "defaultValue": "AY 2025-2026",
+          "remember": true
+        },
+        {
+          "id": "semester_info",
+          "label": "Semester & Lab Info",
+          "type": "text",
+          "defaultValue": "I Year II Sem Engineering Workshop (EWS) Lab",
+          "remember": true
+        },
+        {
+          "id": "lab_title",
+          "label": "Lab Title",
+          "type": "text",
+          "defaultValue": "G-Lab on Board (G-LOB)",
+          "remember": true
+        },
+        {
+          "id": "batch",
+          "label": "Batch",
+          "type": "text",
+          "defaultValue": "Batch -15",
+          "remember": true
+        },
+        {
+          "id": "topic_title",
+          "label": "Topic Title",
+          "type": "text",
+          "defaultValue": "PULLEY(BY SPLIT PATTERN)",
+          "remember": false
+        },
+        {
+          "id": "s_no_1",
+          "label": "S.No 1",
+          "type": "text",
+          "defaultValue": "1.",
+          "remember": false
+        },
+        {
+          "id": "student_name_1",
+          "label": "Student Name 1",
+          "type": "text",
+          "defaultValue": "Pisipati Lahari",
+          "remember": true
+        },
+        {
+          "id": "roll_no_1",
+          "label": "Roll No 1",
+          "type": "text",
+          "defaultValue": "25241A05PS",
+          "remember": true
+        },
+        {
+          "id": "s_no_2",
+          "label": "S.No 2",
+          "type": "text",
+          "defaultValue": "2.",
+          "remember": false
+        },
+        {
+          "id": "student_name_2",
+          "label": "Student Name 2",
+          "type": "text",
+          "defaultValue": "Shaganti Yashwitha Reddy",
+          "remember": true
+        },
+        {
+          "id": "roll_no_2",
+          "label": "Roll No 2",
+          "type": "text",
+          "defaultValue": "25241A05PX",
+          "remember": true
+        },
+        {
+          "id": "s_no_3",
+          "label": "S.No 3",
+          "type": "text",
+          "defaultValue": "3.",
+          "remember": false
+        },
+        {
+          "id": "student_name_3",
+          "label": "Student Name 3",
+          "type": "text",
+          "defaultValue": "Ravipati Asritha",
+          "remember": true
+        },
+        {
+          "id": "roll_no_3",
+          "label": "Roll No 3",
+          "type": "text",
+          "defaultValue": "25241A05PW",
+          "remember": true
+        },
+        {
+          "id": "aim",
+          "label": "Aim",
+          "type": "textarea",
+          "defaultValue": "To prepare a sand mould, using the given Split-piece pattern.",
+          "remember": false
+        },
+        {
+          "id": "materials_required",
+          "label": "Materials Required",
+          "type": "textarea",
+          "defaultValue": "Moulding sand, Parting sand, Facing sand, Baking sand, Pattern, Bottom board, Moulding boxes (Drag & Cope).",
+          "remember": false
+        },
+        {
+          "id": "tool_1",
+          "label": "Tool 1",
+          "type": "text",
+          "defaultValue": "Moulding board",
+          "remember": false
+        },
+        {
+          "id": "tool_2",
+          "label": "Tool 2",
+          "type": "text",
+          "defaultValue": "Drag and cope boxes",
+          "remember": false
+        },
+        {
+          "id": "tool_3",
+          "label": "Tool 3",
+          "type": "text",
+          "defaultValue": "Moulding sand",
+          "remember": false
+        },
+        {
+          "id": "tool_4",
+          "label": "Tool 4",
+          "type": "text",
+          "defaultValue": "Parting sand",
+          "remember": false
+        },
+        {
+          "id": "tool_5",
+          "label": "Tool 5",
+          "type": "text",
+          "defaultValue": "Rammer",
+          "remember": false
+        },
+        {
+          "id": "tool_6",
+          "label": "Tool 6",
+          "type": "text",
+          "defaultValue": "Strike-off bar",
+          "remember": false
+        },
+        {
+          "id": "tool_7",
+          "label": "Tool 7",
+          "type": "text",
+          "defaultValue": "Bellows",
+          "remember": false
+        },
+        {
+          "id": "tool_8",
+          "label": "Tool 8",
+          "type": "text",
+          "defaultValue": "Riser and sprue pins",
+          "remember": false
+        },
+        {
+          "id": "tool_9",
+          "label": "Tool 9",
+          "type": "text",
+          "defaultValue": "Gate cutter",
+          "remember": false
+        },
+        {
+          "id": "tool_10",
+          "label": "Tool 10",
+          "type": "text",
+          "defaultValue": "Vent rod",
+          "remember": false
+        },
+        {
+          "id": "tool_11",
+          "label": "Tool 11",
+          "type": "text",
+          "defaultValue": "Draw spike",
+          "remember": false
+        },
+        {
+          "id": "tool_12",
+          "label": "Tool 12",
+          "type": "text",
+          "defaultValue": "Wire brush",
+          "remember": false
+        },
+        {
+          "id": "step_1",
+          "label": "Step 1",
+          "type": "text",
+          "defaultValue": "Sand preparation.",
+          "remember": false
+        },
+        {
+          "id": "step_2",
+          "label": "Step 2",
+          "type": "text",
+          "defaultValue": "Place the mould flask (drag) on the moulding board.",
+          "remember": false
+        },
+        {
+          "id": "step_3",
+          "label": "Step 3",
+          "type": "text",
+          "defaultValue": "Place the split pattern at the centre of the moulding flask.",
+          "remember": false
+        },
+        {
+          "id": "step_4",
+          "label": "Step 4",
+          "type": "text",
+          "defaultValue": "Ram the drag with moulding sand.",
+          "remember": false
+        },
+        {
+          "id": "step_5",
+          "label": "Step 5",
+          "type": "text",
+          "defaultValue": "Place the pattern at the centre of the moulding flask (cope).",
+          "remember": false
+        },
+        {
+          "id": "step_6",
+          "label": "Step 6",
+          "type": "text",
+          "defaultValue": "Place the runner and riser.",
+          "remember": false
+        },
+        {
+          "id": "step_7",
+          "label": "Step 7",
+          "type": "text",
+          "defaultValue": "Ram the cope.",
+          "remember": false
+        },
+        {
+          "id": "step_8",
+          "label": "Step 8",
+          "type": "text",
+          "defaultValue": "Remove the pattern, runner and riser.",
+          "remember": false
+        },
+        {
+          "id": "step_9",
+          "label": "Step 9",
+          "type": "text",
+          "defaultValue": "Cut the gate.",
+          "remember": false
+        },
+        {
+          "id": "photo_1",
+          "label": "Photo 1",
+          "type": "image",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "caption_1",
+          "label": "Caption 1",
+          "type": "text",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "photo_2",
+          "label": "Photo 2",
+          "type": "image",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "caption_2",
+          "label": "Caption 2",
+          "type": "text",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "photo_3",
+          "label": "Photo 3",
+          "type": "image",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "caption_3",
+          "label": "Caption 3",
+          "type": "text",
+          "defaultValue": "",
+          "remember": false
+        }
       ]
     }
   ]
