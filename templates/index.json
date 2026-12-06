@@ -1,0 +1,21 @@
+{
+  "templates": [
+    {
+      "id": "demo-lab-cover",
+      "title": "Project Cover Sheet (Demo PDF)",
+      "subtitle": "Includes text fields + Photo + Signature",
+      "kind": "pdf",
+      "builtInDemo": true,
+      "fields": [
+        { "id": "name", "label": "Student Name", "type": "text", "page": 1, "x": 0.32, "y": 0.245, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
+        { "id": "roll_no", "label": "Roll Number", "type": "text", "page": 1, "x": 0.32, "y": 0.305, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
+        { "id": "section", "label": "Section / Batch", "type": "text", "page": 1, "x": 0.32, "y": 0.364, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": true },
+        { "id": "project_title", "label": "Project Title", "type": "text", "page": 1, "x": 0.32, "y": 0.435, "w": 0.55, "h": 0.03, "fontSize": 13, "remember": false },
+        { "id": "guide_name", "label": "Guide Name", "type": "text", "page": 1, "x": 0.32, "y": 0.518, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": false },
+        { "id": "date", "label": "Submission Date", "type": "date", "page": 1, "x": 0.32, "y": 0.578, "w": 0.38, "h": 0.03, "fontSize": 13, "remember": false },
+        { "id": "photo", "label": "Passport Photo", "type": "image", "page": 1, "x": 0.742, "y": 0.215, "w": 0.155, "h": 0.132, "remember": true },
+        { "id": "signature", "label": "Signature (PNG/JPG)", "type": "image", "page": 1, "x": 0.12, "y": 0.79, "w": 0.24, "h": 0.055, "remember": true }
+      ]
+    }
+  ]
+}
