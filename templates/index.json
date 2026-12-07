@@ -1,6 +1,223 @@
 {
   "templates": [
     {
+      "id": "img-20261205-wa0006",
+      "title": "Engineering Workshop GLOB Project Poster",
+      "subtitle": "23 fields",
+      "kind": "html",
+      "mime": "text/html",
+      "file": "img-20261205-wa0006.html",
+      "fields": [
+        {
+          "id": "institution_logo",
+          "label": "Institution Logo",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2236%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%237c2d12%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%237c2d12%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%223%202%22%2F%3E%3Ctext%20x%3D%2240%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-weight%3D%22bold%22%20font-size%3D%2214%22%20fill%3D%22%237c2d12%22%3ELOGO%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "remember": false
+        },
+        {
+          "id": "institution_name",
+          "label": "Institution Name",
+          "type": "text",
+          "sampleValue": "Gokaraju Rangaraju Institute of Engineering and Technology",
+          "placeholder": "e.g. Gokaraju Rangaraju Institute of Engineering a",
+          "defaultValue": "Gokaraju Rangaraju Institute of Engineering and Technology",
+          "remember": true
+        },
+        {
+          "id": "student_1_roll",
+          "label": "Student 1 Roll No.",
+          "type": "text",
+          "sampleValue": "26241A67B3",
+          "placeholder": "e.g. 26241A67B3",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "student_2_roll",
+          "label": "Student 2 Roll No.",
+          "type": "text",
+          "sampleValue": "26241A67CJ",
+          "placeholder": "e.g. 26241A67CJ",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "student_3_roll",
+          "label": "Student 3 Roll No.",
+          "type": "text",
+          "sampleValue": "26241A67B6",
+          "placeholder": "e.g. 26241A67B6",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "project_title",
+          "label": "Project Title",
+          "type": "text",
+          "sampleValue": "Engineering Workshop GLOB Project",
+          "placeholder": "e.g. Engineering Workshop GLOB Project",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "batch",
+          "label": "Batch",
+          "type": "text",
+          "sampleValue": "Batch 2",
+          "placeholder": "e.g. Batch 2",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "overview_icon",
+          "label": "Product Overview Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "product_overview",
+          "label": "Product Overview (Introduction)",
+          "type": "textarea",
+          "sampleValue": "A hand-crank generator converts manual mechanical energy into electrical energy. A 775 model 12V DC motor is rotated by a hand crank and acts as a generator. Its output is regulated to power a small DC bulb.",
+          "placeholder": "e.g. A hand-crank generator converts manual mechan",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "objective_icon",
+          "label": "Objective Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "objective_project",
+          "label": "Objective of the Project",
+          "type": "textarea",
+          "sampleValue": "Generate electricity without mains power.\nDemonstrate mechanical-to-electrical energy conversion.\nProvide small-scale emergency lighting.",
+          "placeholder": "e.g. Generate electricity without mains power.\nDem",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "tools_icon",
+          "label": "Tools Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "tools_machines_used",
+          "label": "Tools and Machines Used",
+          "type": "textarea",
+          "sampleValue": "- Hacksaw and file\n- Drill machine and screwdriver\n- Pliers and wire cutter/stripper\n- Soldering iron\n- Multimeter",
+          "placeholder": "e.g. - Hacksaw and file\n- Drill machine and screwd",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "center_hub_icon",
+          "label": "Center Hub Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "applications_icon",
+          "label": "Applications Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "applications_product",
+          "label": "Applications of the Product",
+          "type": "textarea",
+          "sampleValue": "- Emergency lighting during power cuts\n- College demonstrations and workshops\n- Portable low-power lighting\n- Learning basic generator principles",
+          "placeholder": "e.g. - Emergency lighting during power cuts\n- Coll",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "specs_icon",
+          "label": "Specifications Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "product_specifications",
+          "label": "Product Specifications",
+          "type": "textarea",
+          "sampleValue": "Motor: 775 model, 12V DC\nInput: hand-crank rotation\nRegulator: buck-boost converter\nLoad: DC bulb, approx. 10 main parts\nProcedure: mount motor and attach crank; connect converter and bulb, then test.\nOutput depends on crank speed.",
+          "placeholder": "e.g. Motor: 775 model, 12V DC\nInput: hand-crank ro",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "materials_icon",
+          "label": "Materials Icon",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "materials_used",
+          "label": "Materials Used",
+          "type": "textarea",
+          "sampleValue": "- 775 model 12V DC motor\n- Hand crank and shaft coupler\n- Buck-boost converter and bulb\n- Connecting wires and switch\n- Base brackets, nuts and bolts",
+          "placeholder": "e.g. - 775 model 12V DC motor\n- Hand crank and sha",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "academic_year",
+          "label": "Academic Year",
+          "type": "text",
+          "sampleValue": "2023-2024",
+          "placeholder": "e.g. 2023-2024",
+          "defaultValue": "2023-2024",
+          "remember": true
+        },
+        {
+          "id": "department",
+          "label": "Department",
+          "type": "text",
+          "sampleValue": "Department of Mechanical Engineering",
+          "placeholder": "e.g. Department of Mechanical Engineering",
+          "defaultValue": "Department of Mechanical Engineering",
+          "remember": true
+        },
+        {
+          "id": "subject",
+          "label": "Subject",
+          "type": "text",
+          "sampleValue": "Engineering Workshop",
+          "placeholder": "e.g. Engineering Workshop",
+          "defaultValue": "Engineering Workshop",
+          "remember": true
+        }
+      ]
+    },
+    {
       "id": "img-20261204-wa0011-1-",
       "title": "Engineering Workshop Lab Report - G-Lab on Board",
       "subtitle": "47 fields",
