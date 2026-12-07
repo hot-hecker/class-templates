@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Engineering Workshop GLOB Project</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8fafc;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 10mm;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top Header Area */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .logo-area img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+        .inst-details {
+            text-align: right;
+        }
+        .inst-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+        .members-info {
+            font-size: 11px;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        /* Main Title Banner */
+        .main-title-banner {
+            text-align: center;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .main-title-banner h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .main-title-banner .batch-tag {
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* Poster Grid Layout */
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            flex-grow: 1;
+            align-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            min-height: 180px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .card.c-green::before { background: #10b981; }
+        .card.c-orange::before { background: #f59e0b; }
+        .card.c-pink::before { background: #ec4899; }
+        .card.c-blue::before { background: #3b82f6; }
+        .card.c-purple::before { background: #8b5cf6; }
+        .card.c-red::before { background: #ef4444; }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .card-icon {
+            width: 28px;
+            height: 28px;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+        .card-content {
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.4;
+            white-space: pre-line;
+        }
+
+        /* Center Hub element */
+        .center-hub {
+            grid-column: span 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .hub-box {
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .hub-box img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 6px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div>
+        <!-- Top Header -->
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="{{institution_logo}}" alt="Institution Logo" />
+            </div>
+            <div class="inst-details">
+                <h2 class="inst-name">{{institution_name}}</h2>
+                <div class="members-info">
+                    <strong>Members Roll No.:</strong> 1. {{student_1_roll}}, 2. {{student_2_roll}}, 3. {{student_3_roll}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Title -->
+        <div class="main-title-banner">
+            <h1>{{project_title}}</h1>
+            <div class="batch-tag">{{batch}}</div>
+        </div>
+    </div>
+
+    <!-- Poster Content Grid -->
+    <div class="poster-grid">
+        <!-- 1. Product Overview -->
+        <div class="card c-green">
+            <div class="card-header">
+                <img src="{{overview_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Product Overview (Introduction)</h3>
+            </div>
+            <div class="card-content">{{product_overview}}</div>
+        </div>
+
+        <!-- 2. Objective of the Project -->
+        <div class="card c-orange">
+            <div class="card-header">
+                <img src="{{objective_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Objective of the Project</h3>
+            </div>
+            <div class="card-content">{{objective_project}}</div>
+        </div>
+
+        <!-- 3. Tools and Machines Used -->
+        <div class="card c-pink">
+            <div class="card-header">
+                <img src="{{tools_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Tools and Machines Used</h3>
+            </div>
+            <div class="card-content">{{tools_machines_used}}</div>
+        </div>
+
+        <!-- Center Hub Divider -->
+        <div class="center-hub">
+            <div class="hub-box">
+                <img src="{{center_hub_icon}}" alt="Hub Icon" />
+            </div>
+        </div>
+
+        <!-- 4. Applications of the Product -->
+        <div class="card c-blue">
+            <div class="card-header">
+                <img src="{{applications_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Applications of the Product</h3>
+            </div>
+            <div class="card-content">{{applications_product}}</div>
+        </div>
+
+        <!-- 5. Product Specifications -->
+        <div class="card c-purple">
+            <div class="card-header">
+                <img src="{{specs_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Product Specifications</h3>
+            </div>
+            <div class="card-content">{{product_specifications}}</div>
+        </div>
+
+        <!-- 6. Materials Used -->
+        <div class="card c-red">
+            <div class="card-header">
+                <img src="{{materials_icon}}" class="card-icon" alt="Icon" />
+                <h3 class="card-title">Materials Used</h3>
+            </div>
+            <div class="card-content">{{materials_used}}</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        {{academic_year}} &bull; {{department}} &bull; {{subject}}
+    </div>
+</div>
+</body>
+</html>
