@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintainer Field Mapper — Template Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pizzip@3.1.7/dist/pizzip.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">TP</div>
+        <span>Template Portal</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="index.html" class="nav-pill">Student Fill</a>
+        <a href="mapper.html" class="nav-pill active">Maintainer Setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Maintainer Studio (1-Click Publish)</h1>
+      <p>Upload sir's PDF, JPG, or DOCX -> Auto-detect fields -> Click Publish. Zero copy-pasting or file moving.</p>
+    </section>
+
+    <div id="mapperBanner" class="alert alert-info hidden"></div>
+
+    <div class="grid-2">
+      <!-- Left: Canvas to draw boxes -->
+      <section class="card">
+        <div class="card-title">
+          <span>1. Upload Template &amp; Detect Fields</span>
+          <span class="badge" id="pageInfoBadge">No file</span>
+        </div>
+
+        <label class="file-drop" style="margin-bottom: 12px;">
+          <span class="muted-note">Choose sir's <strong>.pdf</strong>, <strong>.jpg</strong>, <strong>.png</strong>, or tagged <strong>.docx</strong></span>
+          <span class="btn btn-secondary btn-sm">Upload File</span>
+          <input type="file" id="templateUpload" accept=".pdf,.docx,image/png,image/jpeg,image/jpg" />
+        </label>
+
+        <div style="padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); margin-bottom: 12px; display: grid; gap: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.9rem;">AI Auto-Detect (Gemini 3.5 Flash-Lite)</strong>
+            <span class="badge success hidden" id="geminiSavedBadge">Key Saved ✓</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="password" id="geminiApiKey" placeholder="Paste Gemini API key once (auto-saved)" style="flex:1;min-width:180px;" />
+            <button type="button" id="aiDetectBtn" class="btn btn-secondary btn-sm" disabled>
+              Auto-Detect Boxes
+            </button>
+            <button type="button" id="aiRebuildBtn" class="btn btn-primary btn-sm" disabled>
+              Rebuild Clean A4 (AI)
+            </button>
+          </div>
+          <p class="muted-note" style="margin:0;font-size:0.78rem;">
+            Use <strong>Auto-Detect Boxes</strong> for clean blank forms, or <strong>Rebuild Clean A4</strong> for camera photos / sample sheets.
+          </p>
+          <label class="file-drop" style="padding:6px 10px;min-height:38px;">
+            <span class="muted-note" style="font-size:0.8rem;" id="logoStatusText">Optional: Save College Logo PNG/JPG (baked into A4 header)</span>
+            <span class="btn btn-secondary btn-sm">Logo</span>
+            <input type="file" id="institutionLogoInput" accept="image/png,image/jpeg,image/jpg" />
+          </label>
+        </div>
+
+        <div id="mapperStage" class="mapper-canvas-wrap">
+          <canvas id="mapperCanvas"></canvas>
+          <div id="boxOverlay" class="box-overlay"></div>
+          <iframe id="htmlPreviewFrame" class="hidden" style="width:100%;height:540px;border:0;background:#fff;"></iframe>
+        </div>
+
+        <p class="muted-note" style="margin-top: 10px; margin-bottom: 0;">
+          Tip: Drag on the page (mouse or finger) to create a new field box. Tap an existing box to edit it.
+        </p>
+      </section>
+
+      <!-- Right: Field Editor & Export -->
+      <div style="display: grid; gap: 16px;">
+        <section class="card">
+          <div class="card-title">
+            <span>2. Template Metadata</span>
+          </div>
+          <div class="form-grid">
+            <div class="two-col-mini">
+              <div class="field">
+                <label for="tplId">Template ID</label>
+                <input type="text" id="tplId" value="lab-05-cover" />
+              </div>
+              <div class="field">
+                <label for="tplFileName">Filename in templates/</label>
+                <input type="text" id="tplFileName" value="lab-05-cover.pdf" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="tplTitle">Display Title</label>
+              <input type="text" id="tplTitle" value="Lab 05 Cover Sheet" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="fieldEditorCard">
+          <div class="card-title">
+            <span>3. Selected Field</span>
+            <button type="button" id="deleteFieldBtn" class="btn btn-danger btn-sm hidden">Delete</button>
+          </div>
+          <div id="noSelectionNote" class="muted-note">
+            Draw a box on the left or tap a field below to edit its name, type (text/image), and font size.
+          </div>
+          <div id="fieldEditorForm" class="form-grid hidden">
+            <div class="two-col-mini">
+              <div class="field">
+                <label for="fId">Field ID (no spaces)</label>
+                <input type="text" id="fId" placeholder="roll_no" />
+              </div>
+              <div class="field">
+                <label for="fLabel">Form Label</label>
+                <input type="text" id="fLabel" placeholder="Roll Number" />
+              </div>
+            </div>
+            <div class="two-col-mini">
+              <div class="field">
+                <label for="fType">Field Type</label>
+                <select id="fType">
+                  <option value="text">Text</option>
+                  <option value="date">Date</option>
+                  <option value="textarea">Multi-line Text</option>
+                  <option value="image">Image (Photo / Sign)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fFontSize">Font Size (pt)</label>
+                <input type="number" id="fFontSize" value="13" min="6" max="48" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fDefaultValue">Default Value (leave empty for blank student input)</label>
+              <input type="text" id="fDefaultValue" placeholder="Optional pre-filled text" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="fRemember" checked style="width:18px;height:18px;" />
+              Remember this field on student's device (e.g. Name, Roll No, Photo)
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>4. Fields (<span id="fieldsCount">0</span>) &amp; 1-Click Publish</span>
+          </div>
+          <div id="fieldsList" style="display:grid;gap:8px;margin-bottom:14px;"></div>
+
+          <div style="padding: 12px; border: 1px solid #bfdbfe; border-radius: 10px; background: var(--primary-soft); margin-bottom: 12px; display: grid; gap: 8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.9rem;">GitHub 1-Click Publish (Saved Once)</strong>
+              <span class="badge success hidden" id="ghSavedBadge">Repo Saved ✓</span>
+            </div>
+            <div class="two-col-mini">
+              <input type="text" id="ghRepo" placeholder="username/repo-name" />
+              <input type="password" id="ghToken" placeholder="GitHub Token (repo scope)" />
+            </div>
+            <button type="button" id="publishGithubBtn" class="btn btn-primary btn-block" disabled>
+              Publish Directly to Class Portal
+            </button>
+          </div>
+
+          <details>
+            <summary class="muted-note" style="cursor:pointer;font-weight:600;">Manual JSON Export (Optional)</summary>
+            <div class="actions-row" style="margin-top:10px;">
+              <button type="button" id="copyJsonBtn" class="btn btn-secondary btn-sm" disabled>
+                Copy JSON Config
+              </button>
+              <button type="button" id="downloadJsonBtn" class="btn btn-secondary btn-sm" disabled>
+                Download JSON
+              </button>
+            </div>
+            <textarea id="jsonOutput" readonly style="margin-top:10px;min-height:110px;font-family:monospace;font-size:12px;"></textarea>
+          </details>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>5. Published Templates (Remove / Manage)</span>
+            <button type="button" id="refreshPublishedBtn" class="btn btn-secondary btn-sm">
+              Refresh
+            </button>
+          </div>
+          <div id="publishedList" style="display:grid;gap:8px;">
+            <div class="muted-note">Save your GitHub repo &amp; token above, then click Refresh to view or delete live templates.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="mapper.js?v=7"></script>
+</body>
+</html>
