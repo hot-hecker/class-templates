@@ -1,6 +1,439 @@
 {
   "templates": [
     {
+      "id": "img-20261111-wa0008",
+      "title": "Resume / Professional Profile Poster",
+      "subtitle": "47 fields",
+      "kind": "html",
+      "mime": "text/html",
+      "file": "img-20261111-wa0008.html",
+      "fields": [
+        {
+          "id": "photo_1",
+          "label": "Profile Photo",
+          "type": "image",
+          "sampleValue": "",
+          "placeholder": "",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "student_name",
+          "label": "Student Name",
+          "type": "text",
+          "sampleValue": "Niharika K",
+          "placeholder": "e.g. Niharika K",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "branch",
+          "label": "Branch / Degree",
+          "type": "text",
+          "sampleValue": "B.Tech – Computer Science & Engineering",
+          "placeholder": "e.g. B.Tech – Computer Science & Engineering",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "tagline",
+          "label": "Tagline / Role",
+          "type": "text",
+          "sampleValue": "Aspiring Software Developer",
+          "placeholder": "e.g. Aspiring Software Developer",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "phone",
+          "label": "Phone Number",
+          "type": "text",
+          "sampleValue": "+91 9876543210",
+          "placeholder": "e.g. +91 9876543210",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "email",
+          "label": "Email Address",
+          "type": "text",
+          "sampleValue": "niharika.k@gmail.com",
+          "placeholder": "e.g. niharika.k@gmail.com",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "location",
+          "label": "Location",
+          "type": "text",
+          "sampleValue": "Hyderabad, Telangana",
+          "placeholder": "e.g. Hyderabad, Telangana",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn Profile",
+          "type": "text",
+          "sampleValue": "linkedin.com/in/niharika-k",
+          "placeholder": "e.g. linkedin.com/in/niharika-k",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "career_objective",
+          "label": "Career Objective",
+          "type": "textarea",
+          "sampleValue": "To obtain a challenging position in a reputed organization where I can utilize my knowledge and skills while contributing to the growth of the organization.",
+          "placeholder": "e.g. To obtain a challenging position in a reputed",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_1_qual",
+          "label": "Education 1 Qualification",
+          "type": "text",
+          "sampleValue": "B.Tech (CSE)",
+          "placeholder": "e.g. B.Tech (CSE)",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_1_inst",
+          "label": "Education 1 Institution",
+          "type": "text",
+          "sampleValue": "GRIET",
+          "placeholder": "e.g. GRIET",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_1_board",
+          "label": "Education 1 Board",
+          "type": "text",
+          "sampleValue": "JNTUH",
+          "placeholder": "e.g. JNTUH",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_1_year",
+          "label": "Education 1 Year",
+          "type": "text",
+          "sampleValue": "2026",
+          "placeholder": "e.g. 2026",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_1_percentage",
+          "label": "Education 1 Percentage",
+          "type": "text",
+          "sampleValue": "85%",
+          "placeholder": "e.g. 85%",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_2_qual",
+          "label": "Education 2 Qualification",
+          "type": "text",
+          "sampleValue": "Intermediate",
+          "placeholder": "e.g. Intermediate",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_2_inst",
+          "label": "Education 2 Institution",
+          "type": "text",
+          "sampleValue": "Narayana Jr. College",
+          "placeholder": "e.g. Narayana Jr. College",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_2_board",
+          "label": "Education 2 Board",
+          "type": "text",
+          "sampleValue": "Board of Intermediate",
+          "placeholder": "e.g. Board of Intermediate",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_2_year",
+          "label": "Education 2 Year",
+          "type": "text",
+          "sampleValue": "2022",
+          "placeholder": "e.g. 2022",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_2_percentage",
+          "label": "Education 2 Percentage",
+          "type": "text",
+          "sampleValue": "90%",
+          "placeholder": "e.g. 90%",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_3_qual",
+          "label": "Education 3 Qualification",
+          "type": "text",
+          "sampleValue": "SSC",
+          "placeholder": "e.g. SSC",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_3_inst",
+          "label": "Education 3 Institution",
+          "type": "text",
+          "sampleValue": "Sri Chaitanya School",
+          "placeholder": "e.g. Sri Chaitanya School",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_3_board",
+          "label": "Education 3 Board",
+          "type": "text",
+          "sampleValue": "Board of SSC",
+          "placeholder": "e.g. Board of SSC",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_3_year",
+          "label": "Education 3 Year",
+          "type": "text",
+          "sampleValue": "2020",
+          "placeholder": "e.g. 2020",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "edu_3_percentage",
+          "label": "Education 3 Percentage",
+          "type": "text",
+          "sampleValue": "95%",
+          "placeholder": "e.g. 95%",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "programming_languages",
+          "label": "Programming Languages",
+          "type": "text",
+          "sampleValue": "C, Python, Java",
+          "placeholder": "e.g. C, Python, Java",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "web_technologies",
+          "label": "Web Technologies",
+          "type": "text",
+          "sampleValue": "HTML, CSS, JavaScript, PHP",
+          "placeholder": "e.g. HTML, CSS, JavaScript, PHP",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "database",
+          "label": "Database",
+          "type": "text",
+          "sampleValue": "MySQL",
+          "placeholder": "e.g. MySQL",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "tools",
+          "label": "Tools",
+          "type": "text",
+          "sampleValue": "MS Office, VS Code, Git",
+          "placeholder": "e.g. MS Office, VS Code, Git",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_1_title",
+          "label": "Project 1 Title",
+          "type": "text",
+          "sampleValue": "Student Management System",
+          "placeholder": "e.g. Student Management System",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_1_desc",
+          "label": "Project 1 Description",
+          "type": "text",
+          "sampleValue": "A web application to manage student details.",
+          "placeholder": "e.g. A web application to manage student details.",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_1_tech",
+          "label": "Project 1 Tech Stack",
+          "type": "text",
+          "sampleValue": "HTML, CSS, PHP, MySQL",
+          "placeholder": "e.g. HTML, CSS, PHP, MySQL",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_2_title",
+          "label": "Project 2 Title",
+          "type": "text",
+          "sampleValue": "Online Quiz Platform",
+          "placeholder": "e.g. Online Quiz Platform",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_2_desc",
+          "label": "Project 2 Description",
+          "type": "text",
+          "sampleValue": "A platform to conduct online quizzes.",
+          "placeholder": "e.g. A platform to conduct online quizzes.",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "project_2_tech",
+          "label": "Project 2 Tech Stack",
+          "type": "text",
+          "sampleValue": "HTML, JavaScript, PHP.",
+          "placeholder": "e.g. HTML, JavaScript, PHP.",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "achievement_1",
+          "label": "Achievement 1",
+          "type": "text",
+          "sampleValue": "Secured 1st Rank in College Academics (2023–24).",
+          "placeholder": "e.g. Secured 1st Rank in College Academics (2023–2",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "achievement_2",
+          "label": "Achievement 2",
+          "type": "text",
+          "sampleValue": "Won Prize in Project Expo.",
+          "placeholder": "e.g. Won Prize in Project Expo.",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "certification_1",
+          "label": "Certification 1",
+          "type": "text",
+          "sampleValue": "Python Programming – Coursera",
+          "placeholder": "e.g. Python Programming – Coursera",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "certification_2",
+          "label": "Certification 2",
+          "type": "text",
+          "sampleValue": "Web Development – NPTEL",
+          "placeholder": "e.g. Web Development – NPTEL",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "certification_3",
+          "label": "Certification 3",
+          "type": "text",
+          "sampleValue": "Data Science Basics – Great Learning",
+          "placeholder": "e.g. Data Science Basics – Great Learning",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "dob",
+          "label": "Date of Birth",
+          "type": "text",
+          "sampleValue": "15-08-2004",
+          "placeholder": "e.g. 15-08-2004",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "gender",
+          "label": "Gender",
+          "type": "text",
+          "sampleValue": "Female",
+          "placeholder": "e.g. Female",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "languages_known",
+          "label": "Languages Known",
+          "type": "text",
+          "sampleValue": "English, Hindi, Telugu",
+          "placeholder": "e.g. English, Hindi, Telugu",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "hobbies",
+          "label": "Hobbies",
+          "type": "text",
+          "sampleValue": "Reading Books, Drawing, Music",
+          "placeholder": "e.g. Reading Books, Drawing, Music",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "declaration_text",
+          "label": "Declaration Text",
+          "type": "textarea",
+          "sampleValue": "I hereby declare that the information provided above is true and correct to the best of my knowledge.",
+          "placeholder": "e.g. I hereby declare that the information provide",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "place",
+          "label": "Place",
+          "type": "text",
+          "sampleValue": "Hyderabad",
+          "placeholder": "e.g. Hyderabad",
+          "defaultValue": "",
+          "remember": true
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "text",
+          "sampleValue": "07-11-2026",
+          "placeholder": "e.g. 07-11-2026",
+          "defaultValue": "",
+          "remember": false
+        },
+        {
+          "id": "footer_quote",
+          "label": "Footer Quote",
+          "type": "text",
+          "sampleValue": "Dream Big... Achieve More...",
+          "placeholder": "e.g. Dream Big... Achieve More...",
+          "defaultValue": "",
+          "remember": false
+        }
+      ]
+    },
+    {
       "id": "img-20261205-wa0006",
       "title": "Engineering Workshop GLOB Project Poster",
       "subtitle": "23 fields",
