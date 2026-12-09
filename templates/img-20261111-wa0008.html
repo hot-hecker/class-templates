@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Poster</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 10mm 12mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  
+  /* Decorative background curves/waves */
+  .header-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 140px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+    z-index: 1;
+  }
+  .footer-bg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 35px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    border-top-left-radius: 50% 10px;
+    border-top-right-radius: 50% 10px;
+    z-index: 1;
+  }
+
+  .content-container {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Header Section */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .photo-container {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    overflow: hidden;
+    background: #e2e8f0;
+    flex-shrink: 0;
+  }
+  .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .profile-info h1 {
+    margin: 0 0 4px 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .profile-info h2 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.95;
+  }
+  .profile-info p {
+    margin: 0;
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.9;
+  }
+  .contact-info {
+    text-align: right;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  /* Main Grid Layout */
+  .main-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+  }
+  .column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Section Styles */
+  .section {
+    background: #f0fdf400;
+  }
+  .section-title {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .section-body {
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+  }
+  th, td {
+    padding: 5px 8px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  td:nth-child(2), td:nth-child(1) {
+    text-align: left;
+  }
+
+  /* Lists */
+  ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+
+  /* Personal Details Grid */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 110px 10px 1fr;
+    gap: 4px 6px;
+    align-items: center;
+  }
+
+  /* Declaration Section */
+  .declaration-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 5px;
+  }
+  .declaration-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 6px;
+  }
+  .signature-box {
+    text-align: center;
+  }
+  .signature-box .sig-img {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .signature-box .sig-line {
+    border-top: 1px solid #0f172a;
+    width: 130px;
+    margin: 0 auto;
+    padding-top: 2px;
+  }
+
+  .footer-text {
+    text-align: center;
+    color: #ffffff;
+    font-style: italic;
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+    z-index: 3;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header-bg"></div>
+  <div class="footer-bg"></div>
+  
+  <div class="content-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="profile-section">
+        <div class="photo-container">
+          <img src="{{photo_1}}" alt="Profile Photo" />
+        </div>
+        <div class="profile-info">
+          <h1>{{student_name}}</h1>
+          <h2>{{branch}}</h2>
+          <p>{{tagline}}</p>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item"><span>{{phone}}</span> 📞</div>
+        <div class="contact-item"><span>{{email}}</span> ✉️</div>
+        <div class="contact-item"><span>{{location}}</span> 📍</div>
+        <div class="contact-item"><span>{{linkedin}}</span> 🔗</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-grid">
+      <!-- Left Column -->
+      <div class="column">
+        <!-- Career Objective -->
+        <div class="section">
+          <div class="section-title">🎯 Career Objective</div>
+          <div class="section-body">
+            <p style="margin:0;">{{career_objective}}</p>
+          </div>
+        </div>
+
+        <!-- Educational Qualifications -->
+        <div class="section">
+          <div class="section-title">🎓 Educational Qualifications</div>
+          <div class="section-body">
+            <table>
+              <tr>
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>University/Board</th>
+                <th>Year</th>
+                <th>Percentage</th>
+              </tr>
+              <tr>
+                <td>{{edu_1_qual}}</td>
+                <td>{{edu_1_inst}}</td>
+                <td>{{edu_1_board}}</td>
+                <td>{{edu_1_year}}</td>
+                <td>{{edu_1_percentage}}</td>
+              </tr>
+              <tr>
+                <td>{{edu_2_qual}}</td>
+                <td>{{edu_2_inst}}</td>
+                <td>{{edu_2_board}}</td>
+                <td>{{edu_2_year}}</td>
+                <td>{{edu_2_percentage}}</td>
+              </tr>
+              <tr>
+                <td>{{edu_3_qual}}</td>
+                <td>{{edu_3_inst}}</td>
+                <td>{{edu_3_board}}</td>
+                <td>{{edu_3_year}}</td>
+                <td>{{edu_3_percentage}}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="section">
+          <div class="section-title">⚙️ Technical Skills</div>
+          <div class="section-body">
+            <ul style="margin:0; padding-left:15px;">
+              <li><strong>Programming Languages :</strong> {{programming_languages}}</li>
+              <li><strong>Web Technologies :</strong> {{web_technologies}}</li>
+              <li><strong>Database :</strong> {{database}}</li>
+              <li><strong>Tools :</strong> {{tools}}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+          <div class="section-title">💻 Projects</div>
+          <div class="section-body">
+            <div style="margin-bottom: 4px;">
+              <strong>1. {{project_1_title}}</strong>
+              <ul style="margin:2px 0 4px 0; padding-left:15px;">
+                <li>{{project_1_desc}}</li>
+                <li><strong>Technologies:</strong> {{project_1_tech}}</li>
+              </ul>
+            </div>
+            <div>
+              <strong>2. {{project_2_title}}</strong>
+              <ul style="margin:2px 0 0 0; padding-left:15px;">
+                <li>{{project_2_desc}}</li>
+                <li><strong>Technologies:</strong> {{project_2_tech}}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="column">
+        <!-- Achievements -->
+        <div class="section">
+          <div class="section-title">🏆 Achievements</div>
+          <div class="section-body">
+            <ul style="margin:0; padding-left:15px;">
+              <li>{{achievement_1}}</li>
+              <li>{{achievement_2}}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+          <div class="section-title">🏅 Certifications</div>
+          <div class="section-body">
+            <ul style="margin:0; padding-left:15px;">
+              <li>{{certification_1}}</li>
+              <li>{{certification_2}}</li>
+              <li>{{certification_3}}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Personal Details -->
+        <div class="section">
+          <div class="section-title">👤 Personal Details</div>
+          <div class="section-body">
+            <div class="details-grid">
+              <div>Date of Birth</div><div>:</div><div>{{dob}}</div>
+              <div>Gender</div><div>:</div><div>{{gender}}</div>
+              <div>Languages Known</div><div>:</div><div>{{languages_known}}</div>
+              <div>Hobbies</div><div>:</div><div>{{hobbies}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Declaration & Signoff -->
+    <div class="declaration-section">
+      <div class="section-title" style="margin-bottom: 4px;">📋 Declaration</div>
+      <div style="font-size: 10.5px;">{{declaration_text}}</div>
+      <div class="declaration-footer">
+        <div>
+          <div><strong>Place:</strong> {{place}}</div>
+          <div><strong>Date:</strong> {{date}}</div>
+        </div>
+        <div class="signature-box">
+          <div class="sig-img">{{student_name}}</div>
+          <div class="sig-line">(Signature)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-text">
+      {{footer_quote}}
+    </div>
+  </div>
+</div>
+</body>
+</html>
